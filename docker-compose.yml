@@ -1,6 +1,6 @@
 services:
   web:
-    image: ghcr.io/xiaohada/parklens:1.0.0
+    image: ghcr.io/xiaohada/parklens-pi:1.0.0
     restart: unless-stopped
     labels:
       pi.ui.primary: "true"
