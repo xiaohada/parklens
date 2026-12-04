@@ -1,0 +1,43 @@
+title: ParkLens install
+eyebrow: SoloHost App
+description: Local aerial non-motor vehicle detection and two-frame static-candidate review. Data stays on this node.
+footer_hint: PI_API_KEY is only needed if you turn on Pi sign-in. Leave Pi sign-in off for local-only use.
+output_file: .env
+after_save: >-
+  Settings saved. Reinstall to apply them. Pi sign-in and payments need an API key from the Pi Developer Portal.
+fixed_values:
+  - name: UID
+    detect: uid
+fields:
+  - name: APP_TITLE
+    label: App title
+    type: text
+    default: "ParkLens"
+  - name: PI_AUTH_ENABLED
+    label: Require Pi sign-in
+    type: select
+    default: "false"
+    options:
+      - value: "false"
+        label: "Off - local use"
+      - value: "true"
+        label: "On - verify Pi access token"
+  - name: PI_API_KEY
+    label: Pi API key
+    type: password
+    required: false
+    preserve_if_blank: true
+    help: From the Pi Developer Portal. Needed for payments and for Pi sign-in verification.
+    visible_if:
+      field: PI_AUTH_ENABLED
+      in: ["true"]
+  - name: MODEL_CONF
+    label: Detection confidence threshold
+    type: text
+    default: "0.25"
+    help: Lower values find more boxes but raise false positives.
+  - name: STATIC_SHIFT_PX
+    label: Static shift threshold in pixels
+    type: text
+    default: "18"
+    help: Maximum centre movement between two frames before a box is flagged.

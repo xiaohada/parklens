@@ -1,0 +1,59 @@
+{
+  "mode": "demo-synthetic",
+  "synthetic": true,
+  "gap_seconds": 600,
+  "shift_px": 18,
+  "count_a": 6,
+  "count_b": 6,
+  "static_candidates": 5,
+  "boxes": [
+    {
+      "x1": 260.0,
+      "y1": 272.0,
+      "x2": 308.0,
+      "y2": 352.0,
+      "conf": 0.893,
+      "label": "synthetic-object"
+    },
+    {
+      "x1": 520.0,
+      "y1": 272.0,
+      "x2": 568.0,
+      "y2": 352.0,
+      "conf": 0.893,
+      "label": "synthetic-object"
+    },
+    {
+      "x1": 780.0,
+      "y1": 272.0,
+      "x2": 828.0,
+      "y2": 352.0,
+      "conf": 0.893,
+      "label": "synthetic-object"
+    },
+    {
+      "x1": 132.0,
+      "y1": 152.0,
+      "x2": 176.0,
+      "y2": 232.0,
+      "conf": 0.889,
+      "label": "synthetic-object"
+    },
+    {
+      "x1": 392.0,
+      "y1": 152.0,
+      "x2": 436.0,
+      "y2": 232.0,
+      "conf": 0.889,
+      "label": "synthetic-object"
+    },
+    {
+      "x1": 652.0,
+      "y1": 152.0,
+      "x2": 696.0,
+      "y2": 232.0,
+      "conf": 0.889,
+      "label": "synthetic-object"
+    }
+  ]
+}

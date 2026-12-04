@@ -1,0 +1,8 @@
+models/*.pt
+models/*.onnx.bak
+docs/
+site/
+scripts/
+tests/
+__pycache__/
+*.pyc

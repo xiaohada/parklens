@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ParkLens</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">ParkLens <span class="muted">/ aerial non-motor vehicle review</span></div>
+    <div class="status">
+      <span id="mode-badge" class="badge">loading</span>
+      <button id="pi-login" type="button">Pi sign-in</button>
+      <span id="pi-user" class="muted">local</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>Detect</h2>
+      <p class="hint">Upload one aerial frame. Output is a box list with class names and confidence.</p>
+      <input id="detect-file" type="file" accept="image/*">
+      <button id="detect-run" type="button">Run detection</button>
+      <pre id="detect-out">No run yet.</pre>
+    </section>
+
+    <section class="panel">
+      <h2>Static candidate</h2>
+      <p class="hint">Two frames of the same area. Boxes with low centre shift are flagged for review.</p>
+      <label>Frame A <input id="frame-a" type="file" accept="image/*"></label>
+      <label>Frame B <input id="frame-b" type="file" accept="image/*"></label>
+      <label>Gap (s) <input id="gap" type="number" value="600" min="1"></label>
+      <label>Shift (px) <input id="shift" type="number" value="18" min="1"></label>
+      <button id="compare-run" type="button">Compare</button>
+      <pre id="compare-out">No run yet.</pre>
+    </section>
+
+    <section class="panel">
+      <h2>Pi payment</h2>
+      <p class="hint">Server-side U2A approve/complete. Requires PI_API_KEY from the install form.</p>
+      <label>Payment ID <input id="payment-id" type="text" placeholder="payment identifier"></label>
+      <label>TxID <input id="txid" type="text" placeholder="transaction hash"></label>
+      <button id="pay-approve" type="button">Approve</button>
+      <button id="pay-complete" type="button">Complete</button>
+      <pre id="pay-out">No run yet.</pre>
+    </section>
+
+    <section class="panel">
+      <h2>Limits</h2>
+      <ul>
+        <li>Static candidate is not a legal parking-violation decision.</li>
+        <li>Demo mode uses deterministic tile scoring, not the trained model.</li>
+        <li>YOLO weights are non-motor-vehicle detection only; class names come from the model.</li>
+        <li>No camera drift compensation. Reuse the same crop and altitude for both frames.</li>
+      </ul>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

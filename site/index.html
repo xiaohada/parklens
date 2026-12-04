@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ParkLens — Pi Next</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 860px; margin: 40px auto; padding: 0 20px; color: #1c1c1c; line-height: 1.6; }
+    h1 { font-size: 28px; }
+    h2 { font-size: 20px; margin-top: 36px; }
+    video { width: 100%; border: 1px solid #ddd; border-radius: 8px; background: #111; }
+    .note { color: #666; font-size: 14px; }
+    code { background: #f3f3f3; padding: 1px 4px; border-radius: 3px; }
+  </style>
+</head>
+<body>
+  <h1>ParkLens</h1>
+  <p>Local aerial non-motor vehicle detection and two-frame static-candidate review for Pi SoloHost.</p>
+
+  <h2>Demo (18 s)</h2>
+  <video controls preload="metadata" src="demo_ui.mp4"></video>
+  <p class="note">Real UI walkthrough. The frames are synthetic, so the dashboard shows <code>demo-synthetic</code> and six generated boxes. No real aerial footage is used.</p>
+
+  <h2>Privacy policy</h2>
+  <p>ParkLens runs locally on the Pi node that installs it. Uploaded frames are processed in memory and are not sent to a remote inference service.</p>
+  <p>What is stored:</p>
+  <ul>
+    <li><code>data/orders.db</code> in the app's named volume: Pi payment IDs, amount, memo, transaction hash and a Pi UID when Pi sign-in is enabled.</li>
+    <li>No uploaded image is written to persistent storage by the API.</li>
+    <li>The install form writes <code>PI_API_KEY</code> to <code>.env</code> on the node. Pi Desktop controls access to that file.</li>
+  </ul>
+  <p>What is sent off the node:</p>
+  <ul>
+    <li>With Pi sign-in enabled, the access token is sent to <code>https://api.minepi.com/v2/me</code> for verification.</li>
+    <li>With payments enabled, payment IDs and transaction hashes are sent to <code>https://api.minepi.com/v2/payments/...</code>.</li>
+    <li>The Pi SDK script is loaded from <code>https://sdk.minepi.com/pi-sdk.js</code> only when the dashboard is opened with <code>?piSdk=1</code>.</li>
+  </ul>
+  <p>Who to contact: the publisher's Pi account listed on the SoloHost app page. To remove local data, uninstall the app; Pi Desktop removes the container and its named volume.</p>
+  <p>Demo images and video use synthetic frames and contain no real aerial footage or personal data.</p>
+</body>
+</html>
