@@ -30,10 +30,10 @@ jobs:
         with:
           context: .
           push: true
-          tags: ghcr.io/xiaohada/parklens:1.0.0
+          tags: ghcr.io/xiaohada/parklens-pi:1.0.0
       - name: Make package public
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh api --method PATCH -H "Accept: application/vnd.github+json" \
-            /user/packages/container/parklens -f visibility=public || true
+            /user/packages/container/parklens-pi -f visibility=public || true
